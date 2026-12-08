@@ -1,0 +1,37 @@
+<div class="login-page">
+    <div class="left-panel"></div>
+    <div class="right-panel">
+        <div class="login-card">
+            <div class="login-header">
+                <h2>Student Login</h2>
+            </div>
+            <p class="welcome-text">Welcome onboard with us!</p>
+            <form [formGroup]="loginForm" autocomplete="off">
+                <div class="form-group">
+                    <mat-label>Enter Yor name</mat-label>
+                    <input matInput type="name" formControlName="name" placeholder="Enter your Name">
+                </div>
+                <div class="form-group">
+                    <mat-label>Institute Email ID</mat-label>
+                    <input matInput type="email" formControlName="email" placeholder="Enter userName or email" />
+                </div>
+                <div class="form-group">
+                    <mat-label>Password</mat-label>
+                    <input matInput type="password" formControlName="password" placeholder="Enter your password" />
+                </div>
+
+                <div class="forgot-password">
+                    <a routerLink="/new-user">New User Login?</a>
+                    <a routerLink="/forgot-password">Forgot Password?</a>
+                </div>
+                <button type="submit" class="student-login-btn" (click)="loginstudent()">
+                    Login as Student
+                </button>
+                <div class="admin-login">
+                    <div>Are you a Admin?</div>
+                    <a routerLink="/admin-login">Login as an Admin</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

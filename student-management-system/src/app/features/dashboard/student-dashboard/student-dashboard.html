@@ -1,0 +1,93 @@
+<app-header></app-header>
+
+<div class="dashboard-container">
+  <div class="profile-card" *ngIf="student as s">
+    <div class="profile-image">
+      <img src="profile-photo.png" alt="Student Profile">
+    </div>
+    <h3>{{ s.name }}</h3>
+    <div class="profile-divider"></div>
+    <div class="profile-details">
+      <p><strong>Course:</strong> {{ s.courseName }}</p>
+      <p><strong>Batch:</strong> {{ s.batch }}</p>
+      <p><strong>Roll:</strong> {{ s.rollNumber }}</p>
+    </div>
+    <div class="profile-divider"></div>
+    <div class="contact-details">
+      <p><strong>Phone:</strong><br>{{ s.phone }}</p>
+      <p><strong>Email:</strong><br>{{ s.email }}</p>
+    </div>
+    <div class="profile-divider"></div>
+    <div class="address">
+      <strong>Address:</strong>
+      <p>{{ s.address }}</p>
+    </div>
+    <button class="edit-button" (click)="editProfile()">
+      <span>✎</span> Request Edit
+    </button>
+  </div>
+
+  <div *ngIf="isLoading" class="loading-container">
+    <div class="loader"></div>
+    <p>Loading student details...</p>
+  </div>
+
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+  </div>
+
+  <div class="dashboard-content">
+    <div class="stats-container">
+      <div class="stat-item">
+        <div class="stat-icon semester">6<sup>th</sup></div>
+        <span>Current Semester</span>
+      </div>
+
+      <div class="stat-item">
+        <div class="stat-icon registration">✓</div>
+        <span>Registration Status</span>
+      </div>
+
+      <div class="stat-item">
+        <div class="stat-icon payment">✦</div>
+        <span>Payment Status</span>
+      </div>
+
+      <div class="stat-item">
+        <div class="stat-icon cgpa">7.52</div>
+        <span>Current CGPA</span>
+      </div>
+    </div>
+    <div class="menu-container">
+      <div class="menu-card" (click)="openPage('fees')">
+        <div class="menu-box">
+          <h3>Fee Structure<br>and Payments</h3>
+        </div>
+        <span class="menu-status">Pay Now</span>
+      </div>
+
+      <div class="menu-card" (click)="openPage('subjects')">
+        <div class="menu-box">
+          <h3>Subjects and<br>Electives</h3>
+        </div>
+        <span class="menu-status">Complete Registration</span>
+      </div>
+
+      <div class="menu-card" (click)="openPage('results')">
+        <div class="menu-box">
+          <h3>Check<br>Result</h3>
+        </div>
+        <span class="menu-status">Coming Soon..</span>
+      </div>
+
+      <div class="menu-card" (click)="openPage('documents')">
+        <div class="menu-box">
+          <h3>Documents<br>and Forms</h3>
+        </div>
+        <span class="menu-status">Available 24/7</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-footer></app-footer>

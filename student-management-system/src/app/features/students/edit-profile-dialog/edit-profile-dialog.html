@@ -1,0 +1,50 @@
+<h2 mat-dialog-title>Edit Student Profile</h2>
+<form [formGroup]="editForm" (ngSubmit)="save()">
+    <mat-dialog-content>
+        <mat-form-field appearance="outline">
+            <mat-label>Student Name</mat-label>
+            <input matInput formControlName="name">
+            <mat-error>Name is required</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label>Phone Number</mat-label>
+            <input matInput formControlName="phone">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label>Father Name</mat-label>
+            <input matInput formControlName="fatherName">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label>Course</mat-label>
+            <input matInput formControlName="courseName">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label>Batch</mat-label>
+            <input matInput formControlName="batch">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label>Roll Number</mat-label>
+            <input matInput formControlName="rollNumber">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label>Address</mat-label>
+            <textarea matInput formControlName="address" rows="3"></textarea>
+        </mat-form-field>
+    </mat-dialog-content>
+
+    <mat-dialog-actions align="end">
+        <button mat-button type="button" (click)="cancel()">
+            Cancel
+        </button>
+
+        <button mat-raised-button color="primary" type="button" (click)="save()" [disabled]="editForm.invalid">
+            Save Changes
+        </button>
+    </mat-dialog-actions>
+</form>

@@ -1,0 +1,21 @@
+mat-dialog-content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 350px;
+  max-height: 65vh;
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+mat-dialog-actions {
+  padding: 16px 0;
+}
+
+@media (max-width: 500px) {
+  mat-dialog-content {
+    min-width: auto;
+  }
+}

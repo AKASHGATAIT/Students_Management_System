@@ -1,0 +1,150 @@
+<app-header></app-header>
+
+<div class="documents-container">
+
+    <!-- Header -->
+    <div class="page-header">
+        <div>
+            <h2>My Documents</h2>
+            <p>Manage and track your academic documents.</p>
+        </div>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="summary-grid">
+
+        <div class="summary-card">
+            <div class="icon purple">📁</div>
+            <div>
+                <p>Total Documents</p>
+                <h2>{{ documents.length }}</h2>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <div class="icon green">✓</div>
+            <div>
+                <p>Verified</p>
+                <h2>{{ verifiedCount }}</h2>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <div class="icon orange">⏳</div>
+            <div>
+                <p>Pending</p>
+                <h2>{{ pendingCount }}</h2>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <div class="icon red">✕</div>
+            <div>
+                <p>Rejected</p>
+                <h2>{{ rejectedCount }}</h2>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Upload Section -->
+    <div class="upload-card">
+
+        <div class="upload-heading">
+            <div>
+                <h3>Upload New Document</h3>
+                <p>Select a document from your computer.</p>
+            </div>
+            <span class="upload-icon">☁️</span>
+        </div>
+
+        <div class="upload-area">
+            <input type="file" #fileInput accept=".pdf,.jpg,.jpeg,.png" (change)="onFileSelected($event)" />
+
+            <p *ngIf="!selectedFile">
+                Choose a PDF, JPG, or PNG file (maximum 5 MB).
+            </p>
+
+            <p *ngIf="selectedFile" class="selected-file">
+                Selected: {{ selectedFile.name }}
+            </p>
+
+            <button class="upload-btn" (click)="uploadDocument()" [disabled]="!selectedFile">
+                Upload Document
+            </button>
+        </div>
+
+    </div>
+
+    <!-- Document Table -->
+    <div class="document-card">
+
+        <div class="section-header">
+            <div>
+                <h3>Document History</h3>
+                <p>View your uploaded documents and verification status.</p>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Document Name</th>
+                        <th>Category</th>
+                        <th>Upload Date</th>
+                        <th>File Name</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr *ngFor="let doc of documents">
+
+                        <td class="document-name">
+                            📄 {{ doc.name }}
+                        </td>
+
+                        <td>{{ doc.category }}</td>
+
+                        <td>{{ doc.uploadDate }}</td>
+
+                        <td>{{ doc.fileName }}</td>
+
+                        <td>
+                            <span class="status" [ngClass]="getStatusClass(doc.status)">
+                                {{ doc.status }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <button class="download-btn" (click)="downloadDocument(doc)">
+                                Download
+                            </button>
+                        </td>
+
+                    </tr>
+
+                    <tr *ngIf="documents.length === 0">
+                        <td colspan="6" class="empty-state">
+                            No documents uploaded yet.
+                        </td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <!-- Information -->
+    <div class="info-note">
+        <strong>Important:</strong>
+        Upload clear and readable documents. Your documents will be verified
+        by the administration.
+    </div>
+
+</div>
+
+<app-footer></app-footer>

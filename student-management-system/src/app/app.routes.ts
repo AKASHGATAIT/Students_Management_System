@@ -21,5 +21,25 @@ export const routes: Routes = [
         component: StudentDashboard,
         canActivate: [roleGuard],
         data: { role: 'Student' }
+    },
+    {
+        path: 'fees',
+        loadComponent: () =>
+            import('./features/fees/fees').then(m => m.Fees)
+    },
+    {
+        path: 'subjects',
+        loadComponent: () =>
+            import('./features/subjects/subjects').then(m => m.Subjects)
+    },
+    {
+        path: 'results',
+        loadComponent: () =>
+            import('./features/results/results').then(m => m.Results)
+    },
+    {
+        path: 'documents',
+        loadComponent: () =>
+            import('./features/documents/documents').then(m => m.Documents)
     }
 ];

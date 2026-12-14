@@ -1,0 +1,150 @@
+<app-header></app-header>
+<div class="subjects-page">
+
+    <!-- Page Heading -->
+    <div class="page-heading">
+        <div>
+            <h1>Subjects & Electives</h1>
+            <p>View and manage your academic subjects.</p>
+        </div>
+
+        <div class="semester-badge">
+            {{ semester }}
+        </div>
+    </div>
+
+    <!-- Course Information -->
+    <section class="course-card">
+        <div class="course-icon">🎓</div>
+
+        <div class="course-info">
+            <p>Current Course</p>
+            <h2>{{ courseName }}</h2>
+            <span>Academic Year: {{ academicYear }}</span>
+        </div>
+    </section>
+
+    <!-- Summary Cards -->
+    <section class="summary-container">
+
+        <div class="summary-card">
+            <div class="summary-icon blue">📚</div>
+            <div>
+                <p>Total Subjects</p>
+                <h2>{{ subjects.length }}</h2>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-icon green">📖</div>
+            <div>
+                <p>Core Subjects</p>
+                <h2>{{ coreCount }}</h2>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-icon orange">⭐</div>
+            <div>
+                <p>Elective Subjects</p>
+                <h2>{{ electiveCount }}</h2>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-icon purple">🏆</div>
+            <div>
+                <p>Total Credits</p>
+                <h2>{{ totalCredits }}</h2>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Subject List -->
+    <section class="content-card">
+
+        <div class="section-heading">
+            <div>
+                <h2>Subject Details</h2>
+                <p>All subjects assigned to your semester.</p>
+            </div>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div class="filter-container">
+
+            <button [class.active]="selectedFilter === 'All'" (click)="setFilter('All')">
+                All Subjects
+            </button>
+
+            <button [class.active]="selectedFilter === 'Core'" (click)="setFilter('Core')">
+                Core Subjects
+            </button>
+
+            <button [class.active]="selectedFilter === 'Elective'" (click)="setFilter('Elective')">
+                Elective Subjects
+            </button>
+
+        </div>
+
+        <!-- Subjects Table -->
+        <div class="table-wrapper">
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Subject Code</th>
+                        <th>Subject Name</th>
+                        <th>Category</th>
+                        <th>Credits</th>
+                        <th>Semester</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr *ngFor="let subject of filteredSubjects">
+
+                        <td class="subject-code">
+                            {{ subject.code }}
+                        </td>
+
+                        <td class="subject-name">
+                            {{ subject.name }}
+                        </td>
+
+                        <td>
+                            <span class="type-badge" [ngClass]="subject.type.toLowerCase()">
+                                {{ subject.type }}
+                            </span>
+                        </td>
+
+                        <td>{{ subject.credits }}</td>
+
+                        <td>{{ subject.semester }}</td>
+
+                        <td>
+                            <span class="status-badge" [ngClass]="subject.status.toLowerCase()">
+                                {{ subject.status }}
+                            </span>
+                        </td>
+
+                    </tr>
+
+                    <tr *ngIf="filteredSubjects.length === 0">
+                        <td colspan="6" class="empty-message">
+                            No subjects found.
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+        </div>
+
+    </section>
+
+</div>
+<app-footer></app-footer>

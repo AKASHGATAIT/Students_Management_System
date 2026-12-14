@@ -10,21 +10,21 @@
     </div>
 
     <nav class="navbar" [class.active]="isMenuOpen">
-        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" (click)="closeMenu()">
-            Home
+        <a routerLink="/student-dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" (click)="closeMenu()">
+            Dashboard
         </a>
         <a routerLink="/education" routerLinkActive="active" (click)="closeMenu()">
-            Education
+            Noticeboard
         </a>
         <a routerLink="/skills-experience" routerLinkActive="active" (click)="closeMenu()">
-            Skill & Experience
+            Campus
         </a>
         <a routerLink="/projects" routerLinkActive="active" (click)="closeMenu()">
-            Projects
+            Library
         </a>
-        <a routerLink="/contact" routerLinkActive="active" (click)="closeMenu()">
+        <!-- <a routerLink="/contact" routerLinkActive="active" (click)="closeMenu()">
             Contact
-        </a>
+        </a> -->
 
         <a routerLink="/" routerLinkActive="active" (click)="closeMenu()">
             LogOut

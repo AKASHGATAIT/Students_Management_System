@@ -1,0 +1,153 @@
+<app-header></app-header>
+
+<div class="results-container">
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div>
+            <h2>Examination Results</h2>
+            <p>View your semester-wise academic performance.</p>
+        </div>
+
+        <button class="download-btn" (click)="downloadResult()">
+            <span>⬇</span> Download / Print
+        </button>
+    </div>
+
+    <!-- Student Information -->
+    <div class="student-info">
+        <div>
+            <span>Student Name</span>
+            <h3>{{ studentName }}</h3>
+        </div>
+
+        <div>
+            <span>Course</span>
+            <h3>{{ courseName }}</h3>
+        </div>
+
+        <div>
+            <span>Semester</span>
+            <h3>{{ semester }}</h3>
+        </div>
+
+        <div>
+            <span>Academic Year</span>
+            <h3>{{ academicYear }}</h3>
+        </div>
+    </div>
+
+    <!-- Result Summary -->
+    <div class="summary-grid">
+
+        <div class="summary-card">
+            <div class="card-icon purple">📊</div>
+            <div>
+                <p>Current CGPA</p>
+                <h2>{{ cgpa }}</h2>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <div class="card-icon blue">📈</div>
+            <div>
+                <p>Current SGPA</p>
+                <h2>{{ sgpa }}</h2>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <div class="card-icon green">📚</div>
+            <div>
+                <p>Total Credits</p>
+                <h2>{{ totalCredits }}</h2>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <div class="card-icon orange">🏆</div>
+            <div>
+                <p>Result Status</p>
+                <h2>{{ resultStatus }}</h2>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Subject Performance -->
+    <div class="result-card">
+
+        <div class="section-header">
+            <div>
+                <h3>Subject-wise Results</h3>
+                <p>Your marks and grades for {{ semester }}.</p>
+            </div>
+
+            <span class="result-badge">Published</span>
+        </div>
+
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Subject Code</th>
+                        <th>Subject Name</th>
+                        <th>Credits</th>
+                        <th>Marks</th>
+                        <th>Grade</th>
+                        <th>Grade Point</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr *ngFor="let subject of subjects">
+                        <td>{{ subject.code }}</td>
+                        <td class="subject-name">{{ subject.subject }}</td>
+                        <td>{{ subject.credits }}</td>
+                        <td>{{ subject.marks }} / 100</td>
+                        <td>
+                            <span class="grade">{{ subject.grade }}</span>
+                        </td>
+                        <td>{{ subject.gradePoint }}</td>
+                        <td>
+                            <span class="status" [class.pass]="subject.status === 'Pass'"
+                                [class.fail]="subject.status === 'Fail'">
+                                {{ subject.status }}
+                            </span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Result Footer -->
+        <div class="result-footer">
+            <div>
+                <span>Passed Subjects</span>
+                <h3>{{ passedSubjects }}</h3>
+            </div>
+
+            <div>
+                <span>Failed Subjects</span>
+                <h3>{{ failedSubjects }}</h3>
+            </div>
+
+            <div>
+                <span>Average Marks</span>
+                <h3>{{ averageMarks | number:'1.1-1' }}%</h3>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Note -->
+    <div class="result-note">
+        <strong>Note:</strong>
+        This result page currently uses sample data. Connect it to your
+        ASP.NET Core Web API to display actual student examination results.
+    </div>
+
+</div>
+
+<app-footer></app-footer>

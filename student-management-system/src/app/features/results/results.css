@@ -1,0 +1,266 @@
+
+.results-container {
+  padding: 25px;
+  background: #f5f7fb;
+  min-height: 100vh;
+  color: #263247;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.page-header h2 {
+  margin: 0 0 7px;
+  font-size: 25px;
+}
+
+.page-header p,
+.section-header p {
+  color: #7b8495;
+  margin: 0;
+}
+
+.download-btn {
+  background: #5146e5;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.download-btn:hover {
+  background: #4035c9;
+}
+
+.student-info {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+  margin-bottom: 22px;
+  box-shadow: 0 2px 10px #00000008;
+}
+
+.student-info span,
+.result-footer span {
+  color: #8790a0;
+  font-size: 13px;
+}
+
+.student-info h3 {
+  font-size: 15px;
+  margin: 8px 0 0;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.summary-card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  box-shadow: 0 2px 10px #00000008;
+}
+
+.card-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  font-size: 23px;
+}
+
+.purple {
+  background: #eeeaff;
+}
+
+.blue {
+  background: #e5f1ff;
+}
+
+.green {
+  background: #e3f8ed;
+}
+
+.orange {
+  background: #fff0df;
+}
+
+.summary-card p {
+  color: #7b8495;
+  margin: 0 0 6px;
+  font-size: 13px;
+}
+
+.summary-card h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.result-card {
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px #00000008;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.section-header h3 {
+  margin: 0 0 7px;
+}
+
+.result-badge {
+  background: #e3f8ed;
+  color: #16834b;
+  padding: 7px 13px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.table-responsive {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 750px;
+}
+
+thead {
+  background: #f5f7fb;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 15px 12px;
+  border-bottom: 1px solid #edf0f5;
+  font-size: 13px;
+}
+
+th {
+  color: #697386;
+  font-weight: 600;
+}
+
+td {
+  color: #515c70;
+}
+
+.subject-name {
+  color: #263247;
+  font-weight: 600;
+}
+
+.grade {
+  background: #eeeaff;
+  color: #5146e5;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.status {
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.pass {
+  background: #e3f8ed;
+  color: #16834b;
+}
+
+.fail {
+  background: #ffe8e8;
+  color: #d83a3a;
+}
+
+.result-footer {
+  display: flex;
+  gap: 50px;
+  padding-top: 22px;
+  margin-top: 10px;
+}
+
+.result-footer h3 {
+  margin: 7px 0 0;
+  font-size: 20px;
+}
+
+.result-note {
+  background: #fff8e7;
+  color: #85651c;
+  padding: 15px;
+  border-radius: 8px;
+  margin-top: 20px;
+  font-size: 13px;
+}
+
+@media (max-width: 900px) {
+  .summary-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .student-info {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .results-container {
+    padding: 15px;
+  }
+
+  .page-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .summary-grid,
+  .student-info {
+    grid-template-columns: 1fr;
+  }
+
+  .result-footer {
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+}
+
+@media print {
+  .download-btn {
+    display: none;
+  }
+
+  .results-container {
+    background: white;
+    padding: 0;
+  }
+}

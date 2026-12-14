@@ -1,5 +1,55 @@
-<h4 class="footer">
-    Lorem ipsum dolor sit amet consectetur adipisicing elit. Laudantium recusandae blanditiis, omnis rerum quam velit
-    amet
-    voluptatibus dolor! Labore dicta vitae exercitationem repudiandae, nam illum error eos? Officia, porro sapiente?
-</h4>
+ 
+<footer class="footer">
+
+  <div class="footer-container">
+
+    <!-- About Section -->
+    <div class="footer-section about">
+      <h2>Student Management</h2>
+      <p>
+        A simple platform to manage student profiles, academic details,
+        payments and educational records.
+      </p>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="footer-section">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a routerLink="/">Home</a></li>
+        <li><a routerLink="/student-dashboard">Dashboard</a></li>
+        <li><a routerLink="/education">Education</a></li>
+        <li><a routerLink="/contact">Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- Student Services -->
+    <div class="footer-section">
+      <h3>Student Services</h3>
+      <ul>
+        <li><a routerLink="/fees">Fee Structure</a></li>
+        <li><a routerLink="/subjects">Subjects</a></li>
+        <li><a routerLink="/results">Examination Results</a></li>
+        <li><a routerLink="/documents">Documents</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact -->
+    <div class="footer-section">
+      <h3>Contact Us</h3>
+      <p>Email: support@example.com</p>
+      <p>Phone: +91 98765 43210</p>
+      <p>Location: West Bengal, India</p>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>
+      © {{ currentYear }} Student Management System.
+      All Rights Reserved.
+    </p>
+    <p>Designed with ❤️ for Students</p>
+  </div>
+
+</footer>

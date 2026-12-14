@@ -1,0 +1,158 @@
+<app-header></app-header>
+<div class="fees-page">
+
+    <!-- Page Heading -->
+    <div class="page-heading">
+        <div>
+            <h1>Fees Structure & Payments</h1>
+            <p>Manage your academic fees and payment information.</p>
+        </div>
+
+        <button class="pay-now-btn" (click)="payNow()">
+            <span>₹</span> Pay Now
+        </button>
+    </div>
+
+    <!-- Fee Summary -->
+    <section class="summary-container">
+
+        <div class="summary-card total-card">
+            <div class="summary-icon">₹</div>
+            <div>
+                <p>Total Fees</p>
+                <h2>₹{{ totalFees | number:'1.0-0' }}</h2>
+            </div>
+        </div>
+
+        <div class="summary-card paid-card">
+            <div class="summary-icon">✓</div>
+            <div>
+                <p>Paid Amount</p>
+                <h2>₹{{ paidAmount | number:'1.0-0' }}</h2>
+            </div>
+        </div>
+
+        <div class="summary-card pending-card">
+            <div class="summary-icon">!</div>
+            <div>
+                <p>Pending Amount</p>
+                <h2>₹{{ pendingAmount | number:'1.0-0' }}</h2>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Payment Progress -->
+    <section class="content-card progress-section">
+        <div class="section-heading">
+            <div>
+                <h2>Payment Progress</h2>
+                <p>Your overall fee payment status</p>
+            </div>
+
+            <strong>{{ paymentPercentage | number:'1.0-0' }}% Completed</strong>
+        </div>
+
+        <div class="progress-track">
+            <div class="progress-fill" [style.width.%]="paymentPercentage">
+            </div>
+        </div>
+
+        <div class="progress-details">
+            <span>Paid: ₹{{ paidAmount | number:'1.0-0' }}</span>
+            <span>Remaining: ₹{{ pendingAmount | number:'1.0-0' }}</span>
+        </div>
+    </section>
+
+    <!-- Fee Structure -->
+    <section class="content-card">
+        <div class="section-heading">
+            <div>
+                <h2>Fee Structure</h2>
+                <p>Details of your academic fees</p>
+            </div>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Fee Description</th>
+                        <th>Amount</th>
+                        <th>Due Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr *ngFor="let fee of feeItems">
+                        <td>{{ fee.name }}</td>
+                        <td>₹{{ fee.amount | number:'1.0-0' }}</td>
+                        <td>{{ fee.dueDate | date:'dd MMM yyyy' }}</td>
+                        <td>
+                            <span class="status" [ngClass]="fee.status.toLowerCase()">
+                                {{ fee.status }}
+                            </span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Payment History -->
+    <section class="content-card history-section">
+        <div class="section-heading">
+            <div>
+                <h2>Payment History</h2>
+                <p>View your previous payment transactions</p>
+            </div>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Transaction ID</th>
+                        <th>Date</th>
+                        <th>Description</th>
+                        <th>Payment Method</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                        <th>Receipt</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr *ngFor="let payment of payments">
+                        <td>{{ payment.transactionId }}</td>
+                        <td>{{ payment.date | date:'dd MMM yyyy' }}</td>
+                        <td>{{ payment.description }}</td>
+                        <td>{{ payment.method }}</td>
+                        <td>₹{{ payment.amount | number:'1.0-0' }}</td>
+
+                        <td>
+                            <span class="status" [ngClass]="payment.status.toLowerCase()">
+                                {{ payment.status }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <button class="receipt-btn" (click)="downloadReceipt(payment)">
+                                Download
+                            </button>
+                        </td>
+                    </tr>
+
+                    <tr *ngIf="payments.length === 0">
+                        <td colspan="7" class="empty-message">
+                            No payment records found.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</div>
+<app-footer></app-footer>

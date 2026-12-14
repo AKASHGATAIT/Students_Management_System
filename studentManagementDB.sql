@@ -34,3 +34,10 @@ FROM Students s
 INNER JOIN user_login u
     ON s.Email = u.email
 WHERE s.UserId IS NULL;
+
+USE master;
+GO
+
+ALTER DATABASE StudentManagementDB
+SET OFFLINE WITH ROLLBACK IMMEDIATE;
+GO
